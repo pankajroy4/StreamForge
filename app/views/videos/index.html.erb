@@ -1,41 +1,15 @@
-<!-- app/views/videos/index.html.erb -->
+<div
+  data-controller="infinite-scroll"
+  data-infinite-scroll-next-token-value="<%= @next_token %>"
+  data-infinite-scroll-path-value="<%= videos_path(format: :json) %>"
+  data-infinite-scroll-target="container"
+  class="bg-gray-900 min-h-screen text-white p-6"
+>
+  <h1 class="text-3xl font-bold mb-6">🎥 Video Library</h1>
 
-<div class="min-h-screen bg-gray-900 text-white py-12 px-4">
-  <div class="max-w-4xl mx-auto">
-    <h1 class="text-3xl font-bold mb-6 text-white border-b border-gray-700 pb-2">
-      🎥 All Videos
-    </h1>
-
-    <ul class="space-y-4">
-      <% @videos.each do |video| %>
-        <li class="bg-gray-800 hover:bg-gray-700 transition rounded-xl p-4 shadow-md">
-          <div class="flex justify-between items-center">
-            <div>
-              <h2 class="text-xl font-semibold text-blue-400 hover:underline">
-                <%= link_to video.title, video_path(video) %>
-              </h2>
-              <p class="text-sm text-gray-400 mt-1 capitalize">
-                Kind: <span class="font-medium text-white"><%= video.kind %></span>
-              </p>
-            </div>
-            <% if video.kind == "vod" %>
-              <span class="text-sm px-3 py-1 bg-blue-600 text-white rounded-full">VOD</span>
-            <% else %>
-              <span class="text-sm px-3 py-1 bg-red-600 text-white rounded-full">Live</span>
-            <% end %>
-          </div>
-        </li>
-      <% end %>
-    </ul>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-infinite-scroll-target="videos">
+    <%= render partial: "video_card", collection: @videos, as: :video %>
   </div>
-</div>
 
-
-
-<!-- app/views/home/index.html.erb -->
-<div class="min-h-screen bg-gray-900 text-white flex items-center justify-center">
-  <div data-controller="stream" class="max-w-3xl w-full px-4">
-    <h1 class="text-3xl font-bold mb-4">🔴 Live Stream</h1>
-    <video data-stream-target="video" class="w-full rounded-xl shadow-lg" controls autoplay muted></video>
-  </div>
+  <div data-infinite-scroll-target="sentinel" class="h-10"></div>
 </div>

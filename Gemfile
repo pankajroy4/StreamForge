@@ -68,4 +68,6 @@ end
 gem 'aws-sdk-cloudfront'
 gem 'dotenv-rails'
 gem 'aws-sdk-s3'
+# Gemfile
+gem 'kaminari'
 

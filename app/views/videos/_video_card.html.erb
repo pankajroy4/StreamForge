@@ -1,0 +1,19 @@
+<%= link_to video_path(key: video[:key]), class: "block group" do %>
+  <div class="bg-gray-800 rounded-xl overflow-hidden shadow hover:shadow-xl transition">
+    <div style="position: relative; padding-top: 56.25%; width: 100%; overflow: hidden;">
+      <video
+        src="<%#= CloudfrontUrlSigner.new.signed_url("/#{URI.encode_www_form_component(video[:key])}") %>"
+        poster="<%= video[:thumbnail_url] %>"
+        controls
+        playsinline
+        preload="metadata"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem;">
+      </video>
+    </div>
+    <div class="p-4">
+      <h2 class="text-lg font-semibold truncate"><%= video[:filename] %></h2>
+      <p class="text-sm text-gray-400"><%= number_to_human_size(video[:size]) %></p>
+      <p class="text-xs text-gray-500">Uploaded <%= time_ago_in_words(video[:created_at]) %> ago</p>
+    </div>
+  </div>
+<% end %>

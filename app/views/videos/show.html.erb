@@ -1,24 +1,12 @@
-<div class="min-h-screen bg-gray-900 text-white py-12 px-4">
-  <div class="max-w-4xl mx-auto">
+<div class="bg-gray-900 min-h-screen text-white p-6">
+  <h1 class="text-2xl font-bold mb-4"><%= @video[:filename] %></h1>
 
-    <h1 class="text-3xl font-bold mb-4 border-b border-gray-700 pb-2">
-      <%= @video.title %>
-    </h1>
-    
-    <p class="mb-6 text-gray-300 text-lg"><%= @video.description %></p>
-
-    <% if @video.live? %>
-      <div data-controller="live-player"
-           data-live-player-url-value="<%= @video.playback_url %>"
-           class="aspect-video bg-black rounded-xl overflow-hidden shadow-lg">
-        <video id="live-video" controls autoplay playsinline class="w-full h-full"></video>
-      </div>
-    <% else %>
-      <video controls playsinline class="w-full aspect-video bg-black rounded-xl shadow-lg">
-        <source src="<%= @video.playback_url %>" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    <% end %>
-
+  <div class="mb-6">
+    <video controls autoplay playsinline class="w-full max-w-4xl rounded-lg mx-auto shadow-lg">
+      <source src="<%= @video[:url] %>" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
   </div>
+
+  <%= link_to "← Back to Library", videos_path, class: "text-blue-400 hover:underline" %>
 </div>
